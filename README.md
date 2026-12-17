@@ -15,7 +15,8 @@ Pink Path area good for stadium only.
 Survival Mode use this.
 
 <img width="515" height="291" alt="image" src="https://github.com/user-attachments/assets/7c2c16b7-264b-4764-b161-e6123b1bc578" />
-<img width="502" height="505" alt="image" src="https://github.com/user-attachments/assets/86be4d94-d775-4da4-80e0-c3ddf75055d6" />
+<img width="508" height="512" alt="image" src="https://github.com/user-attachments/assets/7aaa26a1-4ac4-4b8d-b77a-8d7daca0b4c3" />
+
 
 User is able to choose spots they want to place defense towers.
 
