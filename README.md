@@ -1,5 +1,9 @@
 ABOUT MACRO:
-Survival Mode map changes only once a day at reset. Use game picture to capture spots to place for macroing over night
+
+Free nightmare macro. All open source. Built off of another open source macro.
+
+Survival Mode map changes only once a day at reset. Use game picture to capture spots to place for macroing over night.
+
 Free nightmare macro. All open source. Built off of another open source macro.
 
 HOW TO USE:
