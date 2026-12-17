@@ -13,10 +13,13 @@ Pink Path area good for stadium only.
 <img width="522" height="602" alt="image" src="https://github.com/user-attachments/assets/0d69ce2d-9913-4c5a-bdbd-1e44879b50fb" />
 
 Survival Mode use this.
+
 <img width="515" height="291" alt="image" src="https://github.com/user-attachments/assets/7c2c16b7-264b-4764-b161-e6123b1bc578" />
 <img width="502" height="505" alt="image" src="https://github.com/user-attachments/assets/86be4d94-d775-4da4-80e0-c3ddf75055d6" />
 
 User is able to choose spots they want to place defense towers.
+
 <img width="504" height="568" alt="image" src="https://github.com/user-attachments/assets/80579cde-865e-428a-9f48-5988a7361a08" />
 User is able to select area they want to place. Useful when using the walls to make a funnel
+
 <img width="514" height="520" alt="image" src="https://github.com/user-attachments/assets/ad78d515-7e73-4f36-8939-796db8769238" />
