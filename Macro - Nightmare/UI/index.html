@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fatcobo</title>
+<link rel="stylesheet" href="app.css">
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="splash.css">
+</head>
+<body data-run="idle">
+<div id="splash" role="status" aria-label="Loading">
+  <div class="sp-glow"></div>
+  <div class="sp-petals"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="sp-mid">
+    <div class="sp-hopper">
+      <div class="sp-bird">
+        <svg viewBox="0 0 200 190" width="200" height="190" aria-hidden="true">
+          <g class="sp-feet" fill="#fcd34d">
+            <rect x="73" y="171" width="18" height="10" rx="5"/>
+            <rect x="109" y="171" width="18" height="10" rx="5"/>
+          </g>
+          <g class="sp-wingL"><path d="M44 104 C24 106 16 124 22 138 C30 140 42 130 48 118 Z" fill="#fb7fa5"/></g>
+          <g class="sp-wingR"><path d="M156 104 C176 106 184 124 178 138 C170 140 158 130 152 118 Z" fill="#fb7fa5"/></g>
+          <g class="sp-sprout">
+            <path d="M100 42 C100 34 101 28 102 22" stroke="#86efac" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M102 24 C94 12 82 12 78 16 C84 26 94 28 102 24 Z" fill="#86efac"/>
+            <path d="M102 23 C108 10 120 8 125 12 C120 23 110 26 102 23 Z" fill="#86efac"/>
+          </g>
+          <circle cx="100" cy="108" r="68" fill="#fda4bf" stroke="#fb7fa5" stroke-width="5"/>
+          <ellipse cx="100" cy="134" rx="44" ry="36" fill="#ffe9ef"/>
+          <ellipse cx="66" cy="114" rx="11" ry="7" fill="#fb7185" opacity=".55"/>
+          <ellipse cx="134" cy="114" rx="11" ry="7" fill="#fb7185" opacity=".55"/>
+          <g class="sp-eye">
+            <circle cx="78" cy="96" r="7.5" fill="#2a1f2d"/><circle cx="75.6" cy="93.4" r="2.6" fill="#fff"/>
+            <circle cx="122" cy="96" r="7.5" fill="#2a1f2d"/><circle cx="119.6" cy="93.4" r="2.6" fill="#fff"/>
+          </g>
+          <path d="M91 105 Q100 101 109 105 L101.5 115 Q100 116.5 98.5 115 Z" fill="#fcd34d"/>
+        </svg>
+      </div>
+      <div class="sp-shadow"></div>
+    </div>
+    <h1 class="sp-name">Fatcobo</h1>
+    <p class="sp-load">Loading your macro<span>.</span><span>.</span><span>.</span></p>
+    <div class="sp-track"><div class="sp-bar"></div></div>
+  </div>
+  <div class="sp-foot"><span id="spVer"></span><span id="spNote">Checking for updates</span></div>
+</div>
+<script src="splash.js"></script>
+<video id="bgv" muted loop autoplay playsinline disablepictureinpicture></video>
+<img id="bg" alt="">
+<canvas id="bgFreeze"></canvas>
+<div id="shade"></div>
+
+<header id="title">
+  <div class="brand"><div class="moon"></div><b>Fatcobo</b><span id="ver"></span></div>
+  <div id="pill"><i></i><span id="pillText">Idle</span></div>
+  <div class="spacer"></div>
+  <div class="keys">
+    <button class="key" data-cmd="fix"><kbd>F1</kbd>Snap Roblox</button>
+    <button class="key" data-cmd="start"><kbd>F2</kbd>Start</button>
+    <button class="key" data-cmd="stop"><kbd>F3</kbd>Stop</button>
+    <button class="key" data-cmd="pause"><kbd>F4</kbd>Pause</button>
+    <button class="key" data-cmd="restart" data-tip="Closes the macro and opens it again, so changed files (Lib, UI) are loaded. Your settings are saved first"><kbd>F5</kbd>Restart</button>
+  </div>
+  <button class="winbtn" data-cmd="min" title="Minimize"><svg class="i" data-icon="minus"></svg></button>
+  <button class="winbtn close" data-cmd="close" title="Close"><svg class="i" data-icon="x"></svg></button>
+</header>
+
+<div id="frame">
+  <div id="holeHint">
+    <div>
+      <h2>Open Roblox to begin</h2>
+      <p>Join Anime Adventures, then press F1 and the game snaps into this frame.</p>
+      <button class="btn acc big" data-cmd="fix"><svg class="i" data-icon="maximize"></svg>Snap Roblox in</button>
+    </div>
+  </div>
+</div>
+
+<main id="side">
+  <nav id="rail"></nav>
+  <div id="pages">
+
+    <section class="page" id="p-dash">
+      <div class="pane modebar">
+        <div class="mode-row"><span>Mode</span>
+          <div class="mode-pick" id="modePick">
+            <button class="mode-btn" id="modeBtn" aria-haspopup="listbox" aria-expanded="false"><span id="modeCur">Nightmare</span><svg class="i" data-icon="chevron-down"></svg></button>
+            <div class="seg mode-menu" id="segModeHome" role="listbox" aria-label="Mode"></div>
+          </div></div>
+        <div class="mode-sub" id="nightmareSub"><div class="mode-sub-in">
+          <div class="lbl" style="flex:none">Mode</div><div class="seg wide" id="segNightmareKind" style="flex:1" data-tip="The card it clicks on Select Mode after Play. Stadium Fight: Climb Floor, Start, play; after a VICTORY or a DEFEAT the popups are clicked away and Next Floor pressed. Survival Mode: Host Lobby (1 Key), Start, play; after each round the popups are clicked away and Replay pressed"></div>
+          <label class="toggle" data-key="nmAskStart" style="flex:0 0 100%;margin:0" data-tip="At the start of each map, once the start vote is gone, it presses NO next to Auto Hordes at the top of the screen (nothing if NO is already on, red). Then it places your units as usual"><span>No at the start <small>Presses No next to Auto Hordes once the start vote is gone</small></span><i class="switch"></i></label>
+          <label class="toggle" data-key="nmNoStraight" style="flex:0 0 100%;margin:0" data-tip="In Nightmare the camera is already straight, so after the walk off the spawn it only turns the camera up and skips the Straighten the camera exactly nudging. The zoom in and drag down still happen"><span>Skip straighten camera <small>Nightmare cameras are already straight: no nudging after the walk</small></span><i class="switch"></i></label>
+          <ol class="mode-steps" id="nightmareSteps" data-tip="What Nightmare mode does, in order"></ol>
+        </div></div>
+      </div>
+
+      <div class="pane hero">
+        <div class="hero-text">
+          <h2><i class="dot"></i><span id="heroTitle">Ready to farm</span></h2>
+          <p id="heroStep">Start in the lobby, on the dungeon map or mid-stage. It works out where it is.</p>
+          <p class="hero-timers" id="heroTimers" hidden></p>
+          <p class="muted" id="heroTime"></p>
+        </div>
+        <div class="controls">
+          <button class="btn go" data-cmd="start"><svg class="i" data-icon="play"></svg>Start farming</button>
+          <div>
+            <button class="btn" data-cmd="pause"><svg class="i" data-icon="pause"></svg>Pause</button>
+            <button class="btn stop" data-cmd="stop"><svg class="i" data-icon="square"></svg>Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="trail-head">
+          <h3 id="mapName">No map yet</h3>
+          <span class="nm-sess" data-tip="Candy and Tickets from Nightmare rounds since you pressed Start"><i>Session</i><span><img src="img/candy.png" alt=""><b id="nmCandy">0</b></span><span><img src="img/ticket.png" alt=""><b id="nmTicket">0</b></span></span>
+          <span id="mapNote">The map shows up once a room loads</span>
+          <div class="depth" id="depthText"></div>
+        </div>
+        <div class="progress nm-hide"><div class="bar" id="trail"><div class="bar-fill" id="trailFill"></div></div><span class="boss" title="Boss room"><svg class="i" data-icon="skull"></svg></span></div>
+      </div>
+
+      <div class="stats">
+        <div class="pane stat dun-only nm-hide"><b id="sRuns">0</b><span>Stages</span></div>
+        <div class="pane stat good"><b id="sRate">–</b><span>Win rate</span></div>
+        <div class="pane stat fool-only"><b id="sPearls">0</b><span>Summer Pearls</span></div>
+        <div class="pane stat fool-only"><b id="sPearlLast">–</b><span>Last round</span></div>
+        <div class="pane stat dun-only"><b id="sRooms">0</b><span>Rooms</span></div>
+        <div class="pane stat dun-only nm-hide"><b id="sChests">0</b><span>Chests</span></div>
+        <div class="pane stat dun-only nm-hide"><b id="sClears">0</b><span>Dungeons</span></div>
+        <div class="pane stat dun-only nm-hide"><b id="sHour">–</b><span>Per hour</span></div>
+      </div>
+
+      <div class="pane loot fool-only" data-tip="Summer Pearls from Summer Hunt rounds, all time (not just since Start). Kept in Settings\totals.ini">
+        <span class="pearl-all" id="pearlAll"><img class="pearl-i" src="img/pearl.png" alt="">All time <b>0</b> Summer Pearls</span>
+      </div>
+
+      <div class="pane loot nm-only" data-tip="Candy and Tickets from Nightmare rounds, all time (not just since Start). Kept in Settings\totals.ini">
+        <span class="pearl-all" id="candyAll"><img class="pearl-i" src="img/candy.png" alt=""><b>0</b> Candy</span>
+        <span class="pearl-all nm-sep" id="ticketAll"><img class="pearl-i" src="img/ticket.png" alt=""><b>0</b> Tickets</span>
+      </div>
+
+      <div class="pane loot dun-only nm-hide" data-tip="What your chests gave since you pressed Start">
+        <span class="loot-h"><svg class="i" data-icon="box"></svg>Chest rewards</span>
+        <div id="loot" class="loot-row"><span class="loot-none">Nothing yet. What your chests give shows up here</span></div>
+        <span class="loot-all" id="lootAll" data-tip="Star Remnants from dungeon chests, all time (not just since Start). Kept in Settings\totals.ini"><svg class="i" data-icon="star"></svg>All time <b>0</b> Star Remnants</span>
+      </div>
+
+      <div class="pane log">
+        <h3>Activity <small id="logCount"></small></h3>
+        <div id="log"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-build">
+      <div class="head"><h1>Units</h1><p>Your build order: the macro plays these steps at the start of every stage. Spots are tried until a unit lands, so any map works.</p></div>
+      <div class="pane">
+        <div class="row share">
+          <span class="hint">Share it as a short code, for example in Discord</span>
+          <button class="btn sm" id="bCopy"><svg class="i" data-icon="copy"></svg>Copy code</button>
+          <button class="btn sm" id="bPaste"><svg class="i" data-icon="clipboard-paste"></svg>Paste code</button>
+        </div>
+      </div>
+      <div class="pane" id="stepPane" style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div class="step-head"><b id="stepTitle">Steps</b><button class="btn sm" id="bBig"><svg class="i" data-icon="maximize"></svg>Bigger editor</button></div>
+        <div class="list scroll" id="steps" style="flex:1;min-height:0"></div>
+        <div class="builder bo-ed">
+          <div class="seg wide" id="bKind"></div>
+          <div class="bo-fields">
+            <label class="fld abil-only">Wave<input type="number" id="bWave" min="1" max="999" value="10" style="width:64px" title="The wave its ability is used at"></label>
+            <label class="fld pair-only" style="display:none" data-tip="When the 2nd copy's Auto goes on after the 1st's (the video: 4 s)">2nd after<input type="number" id="bGap" min="1" max="30" value="4" style="width:52px" title="Seconds between the 1st and 2nd copy's Auto (the video: 4). Curses can change how long the buff lasts: set it to what works for you">s</label>
+            <label class="fld pair-only" style="display:none">3rd after<input type="number" id="bSecs" min="10" max="120" value="30" style="width:56px" title="Seconds until the 3rd copy's Auto: when the 1st buff runs out (the video: 30). The 4th follows by the same gap as the 2nd">s</label>
+            <label class="fld yen-only" style="display:none"><input type="number" id="bYen" min="1" max="999999" step="100" value="2000" style="width:96px" title="The build order waits here until you have this much yen, then goes on with the next step (abilities and buffs keep going meanwhile)">yen</label>
+            <label class="fld wait-only" style="display:none">Wait<input type="number" id="bWait" min="1" max="3600" value="10" style="width:72px" title="The build order holds here this many seconds, then goes on with the next step">seconds</label>
+            <select class="hordes-only" id="bHordes" style="display:none" title="Nightmare only: presses this button next to Auto Hordes at the top of Heaven's Stadium, in its turn (the one that's on turns red)"><option value="2">Press Ask</option><option value="3">Press Yes</option></select>
+            <select class="charm-only" id="bCharm" style="display:none" title="Nightmare only: which square of the Charms panel (bottom left, under Defenses) is clicked, counted from the left. One click uses the charm"><option value="1">Charm 1</option><option value="2">Charm 2</option><option value="3">Charm 3</option></select>
+            <button class="chip charm-only" id="bRepeat" style="display:none" title="Repeat: the charm is clicked now and again every N seconds until VICTORY or DEFEAT is detected. The build order doesn't wait here: it goes on with the next steps while the charm keeps being clicked. Off: clicked once, in its turn">Repeat</button>
+            <span class="muted walls-only" id="bWallsInfo" style="display:none" title="Nightmare only: a Wall goes on each Wall spot you picked in Custom > Nightmare > My defense spots, in their order and turned like you set them there (Use my spots doesn't need to be on)"></span>
+            <label class="fld charm-rep" style="display:none">Every<input type="number" id="bCharmSecs" min="1" max="3600" value="30" style="width:64px" title="Seconds between the charm's clicks (1 to 3600)">seconds</label>
+            <select id="bSlot"></select>
+            <span class="muted" id="bX">×</span>
+            <select id="bCount"></select>
+            <select id="bUp"></select>
+            <button class="chip place-only" id="bHill" title="Hill: this step's units go on the green hills the game shows while one is held (none seen: the step is skipped). The slot's Hill unit switch on the Units page does it for every step">Hill</button>
+            <button class="chip place-only" id="bFarm" title="Farm: this step's units are placed from the outside of the map inward (edges and corners first), the opposite of the Grid pattern. With Hill too: the hill spots, from the outside in. The slot's Farm unit switch on the Units page does it for every step">Farm</button>
+            <select class="place-only" id="bNear" title="Near: this step's units go as close as they fit to a unit already placed (e.g. slot 3 next to the first slot 3). Not placed yet when the step comes: they're placed as usual"></select>
+            <select class="near-only" id="bNearUnit" style="display:none" title="Which of that slot's units (1 = the first one placed)"></select>
+            <button class="chip auto-only" id="bManual" style="display:none" title="Manual: instead of switching the ability to Auto, the macro opens the unit's menu and presses E (the ability) the number of times you set. Off: the step switches Auto on, as before">Manual</button>
+            <label class="fld manual-only" style="display:none">Clicks<input type="number" id="bClicks" min="1" max="999" value="1" style="width:60px" title="How many times E is pressed (each unit the step picks)"></label>
+            <button class="btn acc" id="bAdd"><svg class="i" data-icon="plus"></svg>Add step</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="row"><div class="lbl">Where to try first<small>The shape it tries spots in around the middle</small></div><div class="seg" id="segPattern"></div></div>
+        <div class="row"><div class="lbl">Placement retries<small>How long it keeps looking for open ground</small></div><div class="seg" id="segRetries"></div></div>
+        <label class="toggle" data-key="saveForTop"><span>Save yen for the top priority<small>Other units wait until the first one is upgraded</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="autoAbility"><span>Turn on auto-abilities<small>Switches your units' abilities to Auto during the stage</small></span><i class="switch"></i></label>
+      </div>
+    </section>
+
+    <section class="page" id="p-spots">
+      <div class="head"><h1>Spots</h1><p>Optional places to try first on a map. The pattern fills in the rest.</p></div>
+      <div class="pane fool-note"><b>Summer Hunt spots and walks.</b> Summer Hunt uses the same spots and walk as the dungeon. Pick spots or record a walk here (in Summer Hunt mode) to give a map its own, only for Summer Hunt.</div>
+      <div class="pane">
+        <div class="row" style="margin-bottom:8px">
+          <select id="spotMap" style="flex:1"></select>
+          <label class="toggle" data-key="useSpots" style="flex:none"><span>Use my spots</span><i class="switch"></i></label>
+        </div>
+        <div class="list scroll" id="spotList" style="max-height:150px"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn acc" data-cmd="spotPick"><svg class="i" data-icon="crosshair"></svg>Pick a spot</button>
+          <span class="hint" style="flex:1">Click open ground in Roblox. Esc cancels.</span>
+          <button class="btn" data-cmd="spotClear"><svg class="i" data-icon="trash-2"></svg>Clear map</button>
+        </div>
+      </div>
+      <div class="pane">
+        <h3>Walk after teleporting</h3>
+        <p class="sub">Where your character walks on this map before placing</p>
+        <div class="walk" id="walkInfo"><svg class="i" data-icon="footprints"></svg><span></span></div>
+        <div class="row">
+          <button class="btn acc" data-cmd="recordWalk"><svg class="i" data-icon="footprints"></svg>Record walk</button>
+          <button class="btn" data-cmd="pickWalk" data-tip="One click where your character should go. Roblox walks there by itself, around fences (Click to Move is switched on just for the walk)"><svg class="i" data-icon="crosshair"></svg>Pick where to walk</button>
+          <button class="btn" data-cmd="testWalk"><svg class="i" data-icon="circle-play"></svg>Test</button>
+          <button class="btn" data-cmd="clearWalk"><svg class="i" data-icon="trash-2"></svg>Clear</button>
+        </div>
+        <p class="hint" style="margin-top:8px">Record: it teleports you to spawn, walk there with W A S D without turning the camera, then press F6. Pick where to walk: one click instead, Roblox finds the way (good for maps with fences).</p>
+      </div>
+    </section>
+
+    <section class="page" id="p-dungeon">
+      <div class="head"><h1>Nightmare</h1><p>Defenses, the pink path and your defense spots. Everything saves as you change it.</p></div>
+      <div class="pane" data-cfg="Nightmare">
+        <h3>Defense</h3>
+        <p class="sub">Heaven's Stadium's defense items (the Defenses panel on the left). Switch on the ones the macro may use; the number is the key that picks the item up</p>
+        <label class="toggle" data-key="nmWall"><span>Wall <kbd>7</kbd><small>Picked up with 7</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmWallFunnel"><span>Funnel Walls<small>With Wall on: the Walls close every way into the core but one, worked out each round from the floor grid (new obstacles and the map's own green walls count). It walks left 1 s to reach the left side, then teleports back. Bottom-left first. Off: Walls go on the floor lines nearest the core</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmDecoy"><span>Decoy <kbd>8</kbd><small>Picked up with 8</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmDecoyAllRandom"><span>Random Decoys<small>Every Decoy goes on a random point anywhere on the pink stripes (off the red tiles, not on top of each other), so players using the macro don't stack theirs on the same spots</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmDecoyRandom"><span>Random first Decoy<small>The first Decoy goes on a random spot on the pink stripes (off the red tiles) instead of the one nearest the middle, so players using the macro don't all stack theirs together</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmMine"><span>Landmine <kbd>9</kbd><small>Picked up with 9</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmCannon"><span>Cannon <kbd>0</kbd><small>Picked up with 0</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmGummy"><span>Gummy <kbd>-</kbd><small>Picked up with - (minus)</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="nmSniper"><span>Sniper Tower</span><i class="switch"></i></label>
+        <h3 style="margin-top:14px">Units</h3>
+        <label class="toggle" data-key="nmUnitsPath"><span>Place units near the enemy path<small>Finds the pink path on screen like the defenses do and tries the spots beside it and on it first, nearest the core first. Your saved spots and the pattern come after them</small></span><i class="switch"></i></label>
+        <h3 style="margin-top:14px">ExtraRewards</h3>
+        <label class="toggle" data-key="nmExtra" data-tip="The Extra Rewards window next to VICTORY (boosts for a bonus on top of the run). On: presses Use Boosts. Off: presses Don't Use"><span>Use Extra Rewards boosts<small>On: Use Boosts. Off: Don't Use</small></span><i class="switch"></i></label>
+      </div>
+      <div class="pane">
+        <h3>Pink path area</h3>
+        <div class="row"><div class="lbl">Pink path area<small>Where the macro looks for the pink enemy path that the defenses go on. Drag a corner to move it, drag inside to move the whole shape, drag the small dot on an edge to add a corner, double-click a corner to remove it. Keep it off the side panels, the unit bar and the minimap: pink there could count as path</small></div></div>
+        <div class="grid-ed" id="nmPathEd"></div>
+        <div class="hint" id="nmPathTxt" style="margin:6px 0 2px"></div>
+        <div class="row grid-btns">
+          <button class="btn" id="nmPathShot" data-tip="Takes a picture of the game as it is now and shows it behind the box. Best before the start vote, while the pink path shows"><svg class="i" data-icon="camera"></svg>Game picture</button>
+          <button class="btn" id="nmPathCutBtn" data-tip="A red box where pink never counts as path, even inside the shape (the vote box, a panel, a pink button). Drag it to move it, drag a corner to resize it, × deletes it. Up to 8"><svg class="i" data-icon="square"></svg>Add restricted area</button>
+          <button class="btn" id="nmPathResetShape" data-tip="Puts the default box back (x 175–630, y 70–470). The restricted areas stay"><svg class="i" data-icon="rotate-ccw"></svg>Reset shape</button>
+          <button class="btn" id="nmPathResetCut" data-tip="Removes every restricted area. The shape stays"><svg class="i" data-icon="trash-2"></svg>Clear restricted areas</button>
+          <button class="btn" id="nmPathReset" data-tip="Puts the default box back and removes the restricted areas"><svg class="i" data-icon="rotate-ccw"></svg>Reset to default</button>
+        </div>
+      </div>
+      <div class="pane">
+        <h3>My defense spots</h3>
+        <p class="sub">Pick where each defense goes on a game picture. Pick an item, then click the picture to add a spot. Spots are tried in their number order. Drag a dot to move it, right-click a dot to remove it. Press R over the picture to turn the item in hand before you place it, or over a dot to turn that spot (Shift+R turns it back): the macro presses R that many times with the item in hand. An item with no spots finds its spots on screen like before</p>
+        <label class="toggle" data-key="nmMySpots" data-tip="On: every defense item that has spots here goes on them, in order, each spot tried once (no pink path needed for it). Items without spots still find theirs on screen. Off: all of them find their spots on screen"><span>Use my spots<small>Defenses go on the spots you picked instead of the ones it finds</small></span><i class="switch"></i></label>
+        <div class="row" style="margin-top:8px">
+          <select id="nmSetupSel" style="flex:1" data-tip="Your saved setups: pick one to load its spots (the spots you have now are replaced)"></select>
+          <button class="btn" id="nmSetupSave" data-tip="Saves every item's spots as they are now under a name (a name you already have is replaced)"><svg class="i" data-icon="save"></svg>Save setup</button>
+          <button class="btn" id="nmSetupDel" data-tip="Deletes the setup picked in the list (the spots on the picture stay)"><svg class="i" data-icon="trash-2"></svg>Delete</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn sm" id="nmSetupCopy" data-tip="Copies your spots as they are now (every item, with their turns) as a code to paste to a friend or into another setup"><svg class="i" data-icon="copy"></svg>Copy setup</button>
+          <button class="btn sm" id="nmSetupPaste" data-tip="Pastes a setup code: its spots replace yours, and you can save it under a name too"><svg class="i" data-icon="clipboard-paste"></svg>Paste setup</button>
+        </div>
+        <div class="row nmov-row" id="nmOverlay" data-tip="Show a saved setup's spots over the picture as rings, to compare them with yours. Rings are coloured by setup; the letter is the item"></div>
+        <div class="seg wide" id="segNmSpotItem" style="margin-top:8px" data-tip="The item you're adding spots for. The other items' spots show faded"></div>
+        <div class="grid-ed nmspots" id="nmSpotsEd"></div>
+        <div class="hint" id="nmSpotsTxt" style="margin:6px 0 2px"></div>
+        <div class="row grid-btns">
+          <button class="btn" id="nmSpotsShot" data-tip="Takes a picture of the game as it is now and shows it behind the spots. Best in Heaven's Stadium before the start vote"><svg class="i" data-icon="camera"></svg>Game picture</button>
+          <button class="btn" id="nmSpotsUndo" data-tip="Removes this item's last spot"><svg class="i" data-icon="rotate-ccw"></svg>Undo last</button>
+          <button class="btn" id="nmSpotsClear" data-tip="Removes every spot of the item picked above"><svg class="i" data-icon="trash-2"></svg>Clear this item</button>
+          <button class="btn" id="nmSpotsClearAll" data-tip="Removes the spots of every item"><svg class="i" data-icon="trash-2"></svg>Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-settings">
+      <div class="head"><h1>Settings</h1><p>Everything saves as you change it.</p></div>
+      <div class="pane">
+        <div class="row"><div class="lbl">Placement speed<small>How long to wait for a unit to land before trying the next spot</small></div><select id="speed"></select></div>
+        <label class="toggle" data-key="placeTurbo" data-tip="For slow PCs: each try waits 1 s for the unit's menu instead of 2 or more, and reads the game's red messages once instead of every second. If a unit gets placed without the macro noticing it, turn this off or pick a slower Placement speed"><span>Turbo placing <small>Tries spots faster on slow PCs</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="zoom"><span>Zoom the camera out at the start of each stage</span><i class="switch"></i></label>
+        <label class="toggle" data-key="tpSpawn"><span>Teleport to spawn at the start of each stage</span><i class="switch"></i></label>
+        <div class="row"><div class="lbl">Keyboard<small>The keyboard you play Roblox with. AZERTY walks with Z Q S D (pick it if W opens the emote wheel)</small></div><select id="kbSel" style="width:auto"></select></div>
+        <label class="toggle" data-key="fixOnStart"><span>Snap Roblox into the frame when farming starts</span><i class="switch"></i></label>
+      </div>
+      <div class="pane">
+        <h3>Discord notifications</h3>
+        <p class="sub">Get pinged after clears and disconnects. Paste a channel webhook link.</p>
+        <div class="row"><input type="text" id="webhook" placeholder="https://discord.com/api/webhooks/…" style="flex:1"><button class="btn" data-cmd="testHook"><svg class="i" data-icon="send"></svg>Send test</button></div>
+        <div id="hookMore"></div>
+        <div class="row"><button class="btn sm" id="hookAdd" data-tip="Another channel or server: every message goes to each link (Send test too)"><svg class="i" data-icon="plus"></svg>Add link</button></div>
+        <label class="toggle" data-key="hookRuns"><span>Also message after every stage</span><i class="switch"></i></label>
+      </div>
+      <div class="pane">
+        <h3>Private server</h3>
+        <p class="sub">Used to rejoin after a disconnect. Leave it empty to join a public server.</p>
+        <input type="text" id="psLink" placeholder="https://www.roblox.com/share?code=…" style="width:100%">
+      </div>
+      <div class="pane">
+        <h3>Recording</h3>
+        <p class="sub">For bug reports. While farming it keeps the last 2 minutes of the game (a picture every second) and everything the macro did. When the macro gets stuck or something goes wrong it's saved by itself as Logs\debug_….zip; press F4 (pause) right after a bug to save it yourself. Send that zip with what went wrong</p>
+        <label class="toggle" data-key="autoRec"><span>Recording when something goes wrong<small>The last 2 minutes are saved by themselves when the macro gets stuck. Send them in Discord</small></span><i class="switch"></i></label>
+      </div>
+      <div class="pane">
+        <h3>Settings and files</h3>
+        <p class="sub">Bring settings over from an older version or a friend's macro, or keep a copy of yours</p>
+        <div class="row">
+          <button class="btn acc" data-cmd="importPick"><svg class="i" data-icon="file-input"></svg>Import…</button>
+          <button class="btn" data-cmd="backup"><svg class="i" data-icon="save"></svg>Save a backup…</button>
+          <span class="spacer"></span>
+          <button class="btn sq" data-cmd="openFolder" title="Open the macro folder" aria-label="Open the macro folder"><svg class="i" data-icon="folder-open"></svg></button>
+          <button class="btn sq" data-cmd="openLog" title="Open the full log" aria-label="Open the full log"><svg class="i" data-icon="file-text"></svg></button>
+          <button class="btn sq" data-cmd="shot" title="Save a screenshot of the game" aria-label="Save a screenshot of the game"><svg class="i" data-icon="camera"></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-custom">
+      <div class="head"><h1>Custom</h1><p>Extra options and fixes. Everything saves as you change it.</p></div>
+      <div class="ctabs" id="customTabs" role="tablist">
+        <button class="tteam on" data-ctab="options" role="tab"><svg class="i" data-icon="sparkles"></svg>Options</button>
+        <button class="tteam" data-ctab="debug" role="tab"><svg class="i" data-icon="bug"></svg>DeBug</button>
+      </div>
+      <div class="ctab on" data-ctab="options">
+      <div class="pane">
+        <h3>Placing</h3>
+        <label class="toggle" data-key="moreRoom" data-tip="A Farm unit (the Farm unit switch on the Units page, or Farm on a build order step) takes more space, like Bulma. With this on the macro keeps other units 40 px from it instead of 22, and places the Farm unit 40 px from everything"><span>More room around Farm units<small>Keeps the other units further away from your Farm units</small></span><i class="switch"></i></label>
+        <div class="row" style="margin-top:10px"><div class="lbl">Placing area<small>Where every pattern places its units. Drag the box to move it, drag a corner to resize it. The dots are the spots your pattern tries, the big one first</small></div></div>
+        <div class="grid-ed" id="gridEd"></div>
+        <div class="hint" id="gridTxt" style="margin:6px 0 2px"></div>
+        <div class="row grid-btns">
+          <button class="btn" id="gridShot" data-tip="Takes a picture of the game as it is now and shows it behind the box, so you can see the map. Best while you're in a stage"><svg class="i" data-icon="camera"></svg>Game picture</button>
+          <button class="btn" id="gridCutBtn" data-tip="A red box inside the placing area where no unit is placed. Drag it to move it, drag a corner to resize it"><svg class="i" data-icon="square"></svg>Add restricted area</button>
+          <button class="btn" id="gridReset"><svg class="i" data-icon="rotate-ccw"></svg>Reset to default</button>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <select id="gridSaved" style="flex:1" data-tip="Your saved placing areas: pick one to use it"></select>
+          <button class="btn" id="gridSave" data-tip="Saves the box as it is now under a name, so you can switch back to it later (a name you already have is replaced)"><svg class="i" data-icon="save"></svg>Save area</button>
+          <button class="btn" id="gridDel" data-tip="Deletes the saved area picked in the list (the box itself stays where it is)"><svg class="i" data-icon="trash-2"></svg>Delete</button>
+        </div>
+        <label class="toggle" data-key="fastPlace" data-tip="The wait for a placed unit's menu follows how fast the game shows it this stage: the slowest of the last 5 menus + 0.5 s (at least 0.8 s, never longer than before). Failed spots are skipped sooner. Turn it off if units get placed without the macro noticing"><span>Faster placing<small>Waits only as long as your game needs to show a unit's menu</small></span><i class="switch"></i></label>
+      </div>
+      <div class="pane">
+        <h3>Camera</h3>
+        <label class="toggle" data-key="camFine" data-tip="Reads the small arrow on the minimap more closely: when it's a little lopsided the camera is a few degrees off, so it taps the arrow keys and checks again until the arrow sits straight. Up to 10 seconds per stage. Needs the arrow keys to turn your camera"><span>Straighten the camera exactly<small>After lining the camera up, keeps nudging it until the minimap arrow points straight (within the degrees below), or as close as it can get</small></span><i class="switch"></i></label>
+        <div class="row" id="camFineTolRow" style="margin:-2px 0 6px" data-tip="Needs Straighten the camera on. It still aims for straight, but stops nudging once the arrow is within this many degrees"><div class="lbl">Close enough<small>Degrees off straight it accepts (0 to 30)</small></div><div class="stepper" id="camFineTol"></div></div>
+        <label class="toggle" data-key="camQuick" id="camQuickRow" style="margin-top:0" data-tip="Needs Straighten the camera on. Uses 2° instead of Close enough: the game turns the camera about 2.4° a frame, so this is about as straight as it gets, without the extra taps a smaller number (or 0) costs"><span>Quick straight (2°)<small>As straight as the game allows, without the extra taps. Uses 2° instead of Close enough</small></span><i class="switch"></i></label>
+      </div>
+      </div>
+
+      <div class="ctab" data-ctab="debug">
+        <div class="pane">
+          <h3>Camera line-up, step by step</h3>
+          <p class="sub">What the macro does with the camera before every round. Click a step's play button to run just that one, or run them all and watch Roblox. Stop the macro first; F3 stops a test</p>
+          <div class="row">
+            <button class="btn acc" id="dbgAll"><svg class="i" data-icon="play"></svg>Run all steps</button>
+            <button class="btn" id="dbgNext" data-tip="Runs the next step each time you click it, so you can check Roblox between them"><svg class="i" data-icon="chevron-down"></svg>Next step: <b id="dbgNextN">1</b></button>
+            <span class="spacer"></span>
+            <button class="btn sq" id="dbgClear" title="Clear the results" aria-label="Clear the results"><svg class="i" data-icon="rotate-ccw"></svg></button>
+          </div>
+          <label class="toggle" id="dbgSlow" data-tip="Run all steps waits 1.5 seconds between the steps, so you can see each one happen. Off: they run back to back at the macro's real speed"><span>Slow motion<small>Waits 1.5 s between steps when you run them all</small></span><i class="switch"></i></label>
+          <div class="list dbg-list" id="dbgSteps"></div>
+        </div>
+        <div class="pane">
+          <h3>The whole thing</h3>
+          <p class="sub">The way it runs in a round: Teleport to Spawn first, then the line-up (up to 3 tries until the minimap arrow points up)</p>
+          <div class="list dbg-list" id="dbgWhole"></div>
+        </div>
+        <div class="pane">
+          <h3>Tests</h3>
+          <p class="sub">Each runs one part of a Nightmare round with the macro's own code: the camera start, the defenses, the Walls on the white floor lines, and Next Floor (on Heaven's Stadium's results). Stop the macro first; F3 stops a test</p>
+          <div class="row"><div class="lbl">Rotation tests item<small>The defense the Rotation test and Place on my spots (turned) use</small></div><select id="dbgRotItem"></select></div>
+          <div class="list dbg-list" id="dbgNightmare"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="p-look">
+      <div class="head"><h1>Look</h1><p>Make it yours. Changes show right away.</p></div>
+      <div class="pane">
+        <h3>Accent</h3>
+        <p class="sub">Buttons and highlights</p>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="pane">
+        <h3>Background</h3>
+        <p class="sub" id="bgName">Blood Moon</p>
+        <div class="row"><div class="lbl">Brightness</div><input type="range" id="bgOpacity" min="0" max="100"></div>
+        <div class="row"><div class="lbl">Blur</div><input type="range" id="bgBlur" min="0" max="12"></div>
+        <div class="row"><div class="lbl">Panel glass<small>Lower shows more of the background through the panels</small></div><input type="range" id="glass" min="35" max="95"></div>
+        <label class="toggle" data-key="bgAnimate"><span>Animate<small>Turn off to keep a still frame and save a little power</small></span><i class="switch"></i></label>
+        <div class="row" style="margin-top:6px">
+          <button class="btn acc" data-cmd="chooseGif"><svg class="i" data-icon="image"></svg>Choose a video, GIF or picture</button>
+          <button class="btn" data-cmd="resetGif">Use the default</button>
+        </div>
+      </div>
+    </section>
+  </div>
+<div id="unused" hidden>
+      <div class="pane fool-note"><b>Summer Hunt units.</b> These are only for the Summer Hunt. Dungeons and Infinity Castle keep their own setup, switch the mode on the Dashboard to edit those.</div>
+      <div class="pane build-note"><span><b>The build order is on.</b> It does all the placing and upgrading by itself, so this tab isn't used. Switch the build order off on its page to play with these slots instead.</span><button class="btn sm unlock-btn" id="unitsUnlock">Edit anyway</button></div>
+      <div class="pane build-note empty-note"><span><b>The build order is on, but it has no Place or Upgrade steps</b> for this team yet. Add steps on the Build order page (until then these slots are still used), or switch it off there.</span><button class="btn sm unlock-btn">Edit anyway</button></div>
+      <div class="pane teambar units-teams">
+        <div class="teamtabs"></div>
+        <div class="teamrow"></div>
+        <label class="toggle" data-key="elemTeams"><span>Switch teams by element<small>Before each room it loads the team for the room's most boosted element (Units &gt; Teams in the game), then plays with that team's units and build order</small></span><i class="switch"></i></label>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div class="pane teambar">
+        <div class="teamtabs"></div>
+        <div class="teamrow"></div>
+        <label class="toggle" data-key="elemTeams"><span>Switch teams by element<small>Before each room it loads the team for the room's most boosted element (Units &gt; Teams in the game), then plays with that team's build order</small></span><i class="switch"></i></label>
+      </div>
+      <div class="pane fool-note"><b>Summer Hunt build order.</b> Only used in the Summer Hunt. Dungeons and Infinity Castle have their own.</div>
+        <label class="toggle" data-key="useBuild"><span>Use the build order<small>Plays only these steps. The Units tab isn't used while it's on</small></span><i class="switch"></i></label>
+
+        <div class="mode-sub" id="modeSub"><div class="mode-sub-in">
+          <div class="seg wide" id="segIcDiff"></div>
+          <div class="mode-stop" data-tip="Floors cleared before it stops (0 = keep climbing)"><small>Stop after</small><div class="stepper" id="icStop"></div></div>
+        </div></div>
+        <div class="mode-sub" id="legendSub"><div class="mode-sub-in">
+          <div class="lbl" style="flex:none">World</div><select id="legendWorld" style="flex:2" data-tip="The Legend world it plays (Story pad, Legend Stages). Your spots, walk and build order for its map are used"></select>
+          <select id="legendStage" style="flex:1" data-tip="The Legend stage it replays. A world with fewer stages plays its highest one"></select>
+        </div></div>
+        <div class="mode-sub" id="raidSub"><div class="mode-sub-in">
+          <div class="lbl" style="flex:none">World</div><select id="raidWorld" style="flex:2" data-tip="The raid world it plays (Areas, Raids, the raid pad). Your spots, walk and build order for its map are used"></select>
+          <select id="raidAct" style="flex:1" data-tip="Which of the world's raids it replays (the buttons on the left, top = 1). A locked raid can't be picked: the log says which one started"></select>
+          <div class="seg wide" id="segRaidJoin" style="flex:0 0 100%" data-tip="Play Here: the raid alone. Find Match: Global Matchmaking with other players. Roblox shows a number first: the macro types it in (if it can't, it pings you to type it). After each raid it goes back and finds a new match"></div>
+        </div></div>
+        <div class="mode-sub" id="foolSub"><div class="mode-sub-in">
+          <div class="seg wide" id="segFoolJoin" data-tip="Play Here: your own portal (Friends Only). Find Match: Global Matchmaking with other players (more Summer Pearls from the party bonus). Roblox shows a number to type each time: YOU type it, the macro waits and pings you (sound, message, Discord webhook). After each round it goes back and finds a new match"></div>
+        </div></div>
+        <div class="mode-sub" id="portalSub"><div class="mode-sub-in">
+          <div class="lbl" style="flex:none">Search</div><input type="text" id="portalName" list="portalNames" maxlength="40" placeholder="(all portals)" style="flex:1;min-width:0" data-tip="What the macro types in the Items search bar (Portals tab). Pick one from the list or type any name; leave it empty to look through every portal. It stops with a Discord message when none are left">
+          <datalist id="portalNames"></datalist>
+          <div class="mode-stop" data-tip="Only portals of this tier or higher are opened (T8: T8, T9, T10... but never T4). T1 = any tier"><small>Min tier</small><div class="stepper" id="portalTier"></div></div>
+          <ol class="mode-steps" id="portalSteps" data-tip="What Portals mode does, in order. After the first portal it keeps going round the 'after the round' steps"></ol>
+        </div></div>
+        <div class="mode-sub" id="mistySub"><div class="mode-sub-in">
+          <div class="lbl" style="flex:none">After a round</div><div class="seg wide" id="segMistyEnd" style="flex:1" data-tip="What it presses after a VICTORY or a DEFEAT. Replay: the same stage again. Return to lobby: back to the lobby, then it starts over from Play (Night Stages again if night has fallen)"></div>
+          <label class="toggle" data-key="mistySkipNight" style="flex:0 0 100%;margin:0" data-tip="On: it clicks Open day and night (Day Stages) straight away and never tries Night Stages. Off: Night Stages first, Day Stages when night stages are closed"><span>Skip Night Stages <small>Clicks Open day and night (Day Stages) first</small></span><i class="switch"></i></label>
+          <label class="toggle" data-key="mistyWaitNext" style="flex:0 0 100%;margin:0" data-tip="After a VICTORY or a DEFEAT it presses neither Replay nor Return to lobby: it waits on the results until the next map loads by itself, then plays it"><span>Wait for the next map <small>Presses neither button: waits for the next map to load</small></span><i class="switch"></i></label>
+          <ol class="mode-steps" id="mistySteps" data-tip="What Misty Village mode does, in order"></ol>
+        </div></div>
+        <label class="toggle" data-key="autoChallenge" id="autoChallenge" data-tip="A new Challenge comes up every half hour (:00 and :30). The macro plays each one once with your units, then goes back to farming: a dungeon is finished first, Legend / Infinite / Infinity Castle leave after the round. Not in Summer Hunt"><span>Auto challenge <small>Plays each half-hour Challenge once, then back to farming</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="orderOn" data-tip="A list of modes, each for its time: 2 h Dungeon, then 2 h Summer Hunt, then... It starts from the top when you press Start. A mode's time ends at a safe moment: a round or dungeon is finished first. With Repeat on it starts over at the end, without it the macro stops"><span>Order list <small>Modes one after another, each for its own time</small></span><i class="switch"></i></label>
+        <div class="mode-sub" id="orderSub"><div class="mode-sub-in order-in">
+          <div id="orderList"></div>
+          <div class="order-foot">
+            <button class="btn sm" id="orderAdd"><svg class="i" data-icon="plus"></svg>Add a mode</button>
+            <span class="muted" id="orderTotal"></span>
+            <label class="toggle" data-key="orderRepeat" style="margin:0 0 0 auto" data-tip="Starts the list over after the last mode (off: the macro stops after it)"><span>Repeat</span><i class="switch"></i></label>
+          </div>
+        </div></div>
+      <div class="pane cfgbar">
+        <div class="mode-row"><span>Mode</span>
+          <div class="mode-pick" id="cfgPick">
+            <button class="mode-btn" id="cfgBtn" aria-haspopup="listbox" aria-expanded="false"><span id="cfgCur">Nightmare</span><svg class="i" data-icon="chevron-down"></svg></button>
+            <div class="seg mode-menu" id="segCfg" role="listbox" aria-label="Show the settings of"></div>
+          </div>
+          <span class="muted cfg-hint" id="cfgHint"></span>
+        </div>
+      </div>
+      <div class="pane cfg-empty" data-cfg="other"><h3 id="cfgEmptyTitle">No settings here</h3><p class="sub" style="margin:0">Its options are on the Dashboard, under Mode: pick it there and they open under the mode button.</p></div>
+      <div class="cols" data-cfg="Dungeon">
+        <div class="pane">
+          <h3>Room priority</h3>
+          <p class="sub">First choice at the top</p>
+          <div id="route"></div>
+          <div style="margin-top:6px">
+            <label class="toggle" data-key="lookAhead"><span>Look one room ahead<small>Counts what each room leads to, so Hoard then Chest beats Shop then Hoard</small></span><i class="switch"></i></label>
+            <label class="toggle" data-key="lookAheadExp" id="lookAheadExp" data-tip="Needs Look one room ahead on. The rooms ticked under Ignore are worth nothing when picking. Curses you avoid are still skipped"><span>Experimental: ignore some rooms<small>Goes only for the rooms you don't ignore below (in a room or the room after it). If none are seen, takes the room that leads to the most rooms (on a tie, the one worth more on your room list)</small></span><i class="switch"></i></label>
+            <div class="row" id="lookIgnoreRow" style="margin:2px 0 8px;flex-wrap:wrap" data-tip="Needs Experimental on. A ticked room is worth nothing when it picks, in a room or in the room after it"><div class="lbl" style="flex:0 0 100%">Ignore<small>Ticked rooms count for nothing. The rest go in your room priority order</small></div><div class="chips" id="lookIgnore"></div></div>
+            <label class="toggle" data-key="roomShot"><span>Screenshot the rooms before picking<small>Saves a picture of the room choice to Logs\rooms each time, before it picks (the newest 300 are kept)</small></span><i class="switch"></i></label>
+            <label class="toggle" data-key="shopShot"><span>Screenshot the shop<small>Saves a picture of the shop to Logs\shop each time it opens, before it buys anything (the newest 300 are kept)</small></span><i class="switch"></i></label>
+            <label class="toggle" data-key="saveChests"><span>Save chests for after the boss</span><i class="switch"></i></label>
+            <label class="toggle" data-key="stopAfterDefeat"><span>Stop after defeats in a row<small>Stops the macro once it loses this many dungeon rounds in a row. A win starts the count over</small></span><i class="switch"></i></label>
+            <div class="row" id="stopDefeatsRow" style="margin:2px 0 8px" data-tip="Needs Stop after defeats in a row on. 1 stops at the first defeat"><div class="lbl">Defeats in a row<small>How many losses in a row before it stops</small></div><div class="stepper" id="stopDefeats"></div></div>
+          </div>
+        </div>
+        <div class="pane">
+          <h3>Curses, worst first</h3>
+          <p class="sub">Curses stay until the dungeon is cleared. If every room is cursed it takes the mildest</p>
+          <div class="list" id="curses"></div>
+          <div class="row" style="margin-top:6px"><div class="lbl">Avoid the top<small>How many curses from the top of this list it never walks into</small></div><div class="stepper" id="skipWorst"></div></div>
+        </div>
+      </div>
+      <div class="pane" data-cfg="Dungeon">
+        <h3>Turn down shrines</h3>
+        <p class="sub">Highlighted shrines are denied, the rest are accepted</p>
+        <div class="chips" id="shrines"></div>
+      </div>
+      <div class="pane" data-cfg="Dungeon">
+        <h3>Shop</h3>
+        <p class="sub">What to buy with dungeon coins, best first. Drag to change the order, switch off what you don't want.</p>
+        <label class="toggle" data-key="buyShop"><span>Buy from shops</span><i class="switch"></i></label>
+        <div class="shop-more">
+        <div class="row"><div class="lbl">Only go to a shop with<small>Coins you need before a shop room beats the others (0 = any)</small></div><label class="fld"><input type="number" id="shopMin" min="0" max="99999" step="100" value="0" style="width:84px" title="A shop room only counts once you have this many dungeon coins. 0: always">coins</label></div>
+        <div class="row"><div class="lbl">My units deal<small>Damage items of the other type are skipped</small></div><div class="seg" id="segDmg"></div></div>
+        <div class="list scroll" id="shopList" style="max-height:230px;margin-top:6px"></div>
+        <label class="toggle" data-key="shopUnknown" style="margin-top:6px"><span>Also buy items it can't read<small>Off: it only buys items it recognises, so coins never go on something you switched off</small></span><i class="switch"></i></label>
+        </div>
+      </div>
+      <div class="pane" data-cfg="Fool's Hunt">
+        <h3>Summer Hunt cards</h3>
+        <p class="sub">When "Choose a card!" shows up it votes for the highest card here. Drag to change the order, or sort it by category and SummerPearls. Every level is its own card (Enemy Health I, II, III) and the hard mode's weather cards are in too. Enemy cards make the round harder but give more SummerPearls</p>
+        <label class="toggle" data-key="foolCoins"><span>Most SummerPearls first<small>Picks the card that gives the most SummerPearls (level II gives more). Equal ones go by this list</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="foolImg"><span>Match Summer Hunt cards by picture first<small>Cards it knows by their picture (Lib\cardlib.txt, built from the CardImages folder) are recognised without OCR. Any other card, like one enlarged under the mouse, is still read with OCR</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="foolSafe"><span>Buff cards only (safe farm)<small>Always picks your own buffs (yen, attack, range, cooldown...) over enemy cards. With no buff card on offer it takes the mildest enemy card (fewest SummerPearls)</small></span><i class="switch"></i></label>
+        <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap">
+          <button class="btn sm acc" id="foolSortCat" data-tip="Groups the cards: enemy cards, your buffs, then each weather. The most SummerPearls come first inside each group"><svg class="i" data-icon="arrow-up-down"></svg>Sort by category + pearls</button>
+          <button class="btn sm" id="foolSortPearls" data-tip="All cards by SummerPearls, highest first"><svg class="i" data-icon="arrow-up-down"></svg>Highest pearls first</button>
+          <button class="btn sm" id="foolSortReset" data-tip="Back to the order the macro starts with">Reset order</button>
+        </div>
+        <div class="chips" id="foolFilter" style="margin-top:6px" data-tip="Only show one group (dragging is off while a group is picked)"></div>
+        <div class="list scroll" id="foolCards" style="max-height:340px;margin-top:6px"></div>
+      </div>
+        <label class="toggle" data-key="cfgAuto"><span>ModeConfig follows the Dashboard's mode<small>ModeConfig always shows the settings of the mode picked on the Dashboard. Off: pick the mode on ModeConfig yourself, and it stays on that one</small></span><i class="switch"></i></label>
+        <label class="toggle" data-key="foolShot"><span>Screenshot Summer Hunt cards it can't read<small>Saves a picture to the Logs folder when a card is unreadable or unknown, so it can be added (60 per run at most)</small></span><i class="switch"></i></label>
+      <div class="pane">
+        <h3>Dungeon</h3>
+        <label class="toggle" data-key="coinDigits" data-tip="Reads your dungeon coins (for Only go to a shop with) by matching each digit against the game's own digit shapes, instead of the Windows screen reader, which often can't read the small number. A digit it hasn't seen yet (5 at first) is read by the screen reader once and remembered. Turn it off to use only the screen reader"><span>Read coins by their digit shapes<small>Exact and fast. The coin number is matched digit by digit instead of going through the screen reader</small></span><i class="switch"></i></label>
+        <div class="row" style="margin-top:10px" data-tip="A Discord webhook that only gets one message: a picture of the chest screen, right before the chests are opened. Nothing else is sent to it. Your main links under Settings still get their messages as before"><div class="lbl">Chest webhook<small>Only sends a picture of the chests, right before opening them</small></div></div>
+        <div class="row"><input type="text" id="chestHook" placeholder="https://discord.com/api/webhooks/…" style="flex:1"><button class="btn" data-cmd="testChestHook"><svg class="i" data-icon="send"></svg>Send test</button></div>
+      </div>
+      <div class="pane">
+        <h3>Summer Hunt</h3>
+        <label class="toggle" data-key="foolWaitNext"><span>Summer Hunt: wait for the next map instead of pressing Replay<small>After a victory or a defeat the macro doesn't press Replay. It waits on the results screen until the next map loads by itself, then carries on</small></span><i class="switch"></i></label>
+      </div>
+</div>
+</main>
+
+<div id="toasts"></div>
+<script>
+(() => {
+  let done = false;
+  const load = () => {
+    if (done) return;
+    done = true;
+    for (const src of ["icons.js", "app.js"]) {
+      const s = document.createElement("script");
+      s.src = src; s.async = false;
+      document.body.appendChild(s);
+    }
+  };
+  requestAnimationFrame(() => requestAnimationFrame(load));
+  setTimeout(load, 300);
+})();
+</script>
+</body>
+</html>
