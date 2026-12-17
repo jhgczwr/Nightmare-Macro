@@ -1233,6 +1233,8 @@ function renderHeroTimers() {
 const NM_SPOT_ITEMS = ["Wall", "Decoy", "Landmine", "Cannon", "Gummy", "Sniper Tower"];
 const NM_SPOT_COL = ["#f8fafc", "#f472b6", "#facc15", "#fb923c", "#4ade80", "#60a5fa"];
 const NM_SPOT_MAX = 20, NM_TURNS = 4, NM_SETUP_MAX = 20;
+// only the Cannon's and the Gummy's facing matters: the other items are never turned (a saved turn is ignored)
+const nmTurns = (n) => n === "Cannon" || n === "Gummy";
 const NM_SETUP_COL = ["#a78bfa", "#f87171", "#34d399", "#fbbf24", "#38bdf8", "#e879f9", "#a3e635", "#fb7185"];
 let nmSpotItem = 0, nmHandRot = 0, nmOver = null, nmPtr = null, nmSel = -1;
 const nmOverlays = new Set();
@@ -1278,6 +1280,7 @@ document.addEventListener("keydown", (e) => {
   const ed = $("#nmSpotsEd"); if (!ed || !ed.offsetParent) return;
   e.preventDefault();
   const d = e.shiftKey ? -1 : 1, all = nmSpotsGet(), cur = NM_SPOT_ITEMS[nmSpotItem];
+  if (!nmTurns(cur)) return toast(`${cur} isn't turned: only Cannon and Gummy face a way`);
   const j = nmOver.j >= 0 ? nmOver.j : nmSel;
   if (nmOver.j >= 0 && all[cur][j]) {
     all[cur][j][2] = (all[cur][j][2] + d + NM_TURNS) % NM_TURNS; nmSel = j;
@@ -1352,18 +1355,21 @@ function renderNmSpotsEd() {
     if (!nmOverlays.has(s.name)) return;
     const a = nmSpotsParse(s.txt), c = NM_SETUP_COL[si % NM_SETUP_COL.length];
     NM_SPOT_ITEMS.forEach((n) => a[n].forEach(([x, y, r], j) => {
+      if (!nmTurns(n)) r = 0;
       h += `<i class="nmov" style="left:${pc(x, 800)};top:${pc(y, 600)};--c:${c};--r:${r}"${r ? ` data-r="${r}"` : ""} title="${esc(s.name)}: ${esc(n)} ${j + 1}${nmTurnTxt(r)}">${n[0]}</i>`;
     }));
   });
   NM_SPOT_ITEMS.forEach((n, k) => all[n].forEach(([x, y, r], j) => {
     const me = n === cur;
-    h += `<i class="nmsp${me ? " cur" : ""}${me && j === nmSel ? " sel" : ""}" data-n="${k}" data-j="${j}" style="left:${pc(x, 800)};top:${pc(y, 600)};--c:${NM_SPOT_COL[k]};--r:${r}"${r ? ` data-r="${r}"` : ""} title="${esc(n)} ${j + 1}${nmTurnTxt(r)}${me ? " · drag to move, R to turn, right-click to remove" : ""}">${j + 1}</i>`;
+    if (!nmTurns(n)) r = 0;
+    h += `<i class="nmsp${me ? " cur" : ""}${me && j === nmSel ? " sel" : ""}" data-n="${k}" data-j="${j}" style="left:${pc(x, 800)};top:${pc(y, 600)};--c:${NM_SPOT_COL[k]};--r:${r}"${r ? ` data-r="${r}"` : ""} title="${esc(n)} ${j + 1}${nmTurnTxt(r)}${me ? " · drag to move, " + (nmTurns(n) ? "R to turn, " : "") + "right-click to remove" : ""}">${j + 1}</i>`;
   }));
-  h += `<i class="nmsp ghost" id="nmGhost" style="display:${nmPtr ? "" : "none"};left:${nmPtr ? pc(nmPtr[0], 800) : 0};top:${nmPtr ? pc(nmPtr[1], 600) : 0};--c:${NM_SPOT_COL[k0]};--r:${nmHandRot}"${nmHandRot ? ` data-r="${nmHandRot}"` : ""}>+</i>`;
+  const hand = nmTurns(cur) ? nmHandRot : 0;
+  h += `<i class="nmsp ghost" id="nmGhost" style="display:${nmPtr ? "" : "none"};left:${nmPtr ? pc(nmPtr[0], 800) : 0};top:${nmPtr ? pc(nmPtr[1], 600) : 0};--c:${NM_SPOT_COL[k0]};--r:${hand}"${hand ? ` data-r="${hand}"` : ""}>+</i>`;
   ed.innerHTML = h;
   const n = all[cur].length, used = NM_SPOT_ITEMS.filter((x) => all[x].length);
   $("#nmSpotsTxt").textContent = `${cur}: ${n ? n + " spot" + (n === 1 ? "" : "s") : "no spots, it finds its own on screen"}`
-    + ` · In hand: ${nmHandRot ? "turned " + nmHandRot * 90 + "° counter-clockwise (R " + nmHandRot + "x)" : "not turned"}`
+    + (!nmTurns(cur) ? " · Not turned (only Cannon and Gummy are)" : ` · In hand: ${nmHandRot ? "turned " + nmHandRot * 90 + "° counter-clockwise (R " + nmHandRot + "x)" : "not turned"}`)
     + (used.length ? ` · Items with spots: ${used.join(", ")}` : "") + (+S.cfg.nmMySpots ? "" : " · Use my spots is off");
   renderNmSetups();
   const toGame = (e) => {
@@ -1396,7 +1402,7 @@ function renderNmSpotsEd() {
     if (!d) {
       if (all[cur].length >= NM_SPOT_MAX) return toast(NM_SPOT_MAX + " spots per item at most", "bad");
       const [x, y] = toGame(e);
-      all[cur].push([x, y, nmHandRot]); nmSel = all[cur].length - 1; nmSpotsSave(all); renderNmSpotsEd();
+      all[cur].push([x, y, nmTurns(cur) ? nmHandRot : 0]); nmSel = all[cur].length - 1; nmSpotsSave(all); renderNmSpotsEd();
       return;
     }
     e.preventDefault();

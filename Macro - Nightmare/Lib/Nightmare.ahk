@@ -378,7 +378,7 @@ NightmareSpotsPlace(name, why, quiet := false) {
     for s in spots {
         if !NightmareDefLeft(it[4]) || StageOver()
             break
-        Step(lbl " (" why "): your " name " spot " A_Index " at " s[1] "," s[2] (s[3] ? ", turned " s[3] "x" : ""))
+        Step(lbl " (" why "): your " name " spot " A_Index " at " s[1] "," s[2] (s[3] && NmTurns(name) ? ", turned " s[3] "x" : ""))
         NightmareDefPick(it, s[3])
         Wait(250)
         Clk(s[1], s[2])
@@ -785,8 +785,13 @@ NightmareDefPick(it, turn := 0) {
         Clk(x + 19, y + 19)
     }
     Wait(1000)
-    NightmareTurnTo(it[2], turn)
+    ; only the Cannon's and the Gummy's facing matters: the other items go down as they come,
+    ; with no R presses (a turn saved on their spots is ignored)
+    if NmTurns(it[2])
+        NightmareTurnTo(it[2], turn)
 }
+
+NmTurns(name) => name = "Cannon" || name = "Gummy"
 
 global nmTurn := 0, nmTurnWin := 0
 NightmareTurnTo(name, want) {
