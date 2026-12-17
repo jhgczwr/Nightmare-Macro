@@ -5,6 +5,7 @@ HOW TO USE:
 1.Start in heaven arena. Pick your mode then click start farming.
 
 RECOMMEND SETTINGS:
+
 <img width="504" height="68" alt="image" src="https://github.com/user-attachments/assets/1562265d-080c-4069-9cb0-db4e585dd0f6" />
 <img width="614" height="503" alt="image" src="https://github.com/user-attachments/assets/66ed0cb6-af8e-4349-9adb-dfaa7ce8041a" />
 
