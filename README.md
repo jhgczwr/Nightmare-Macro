@@ -23,4 +23,3 @@ User is able to choose spots they want to place defense towers.
 <img width="504" height="568" alt="image" src="https://github.com/user-attachments/assets/80579cde-865e-428a-9f48-5988a7361a08" />
 User is able to select area they want to place. Useful when using the walls to make a funnel
 
-<img width="514" height="520" alt="image" src="https://github.com/user-attachments/assets/ad78d515-7e73-4f36-8939-796db8769238" />
